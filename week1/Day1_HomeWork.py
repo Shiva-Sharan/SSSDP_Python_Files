@@ -33,8 +33,8 @@ print(a) #prints 0+6j to terminal
 print(type(a)) #prints <class 'complex'>
 print(a . real) #prints 0.0
 print(a . imag) #prints 6.0
-print(5 + j6)  #prints 5+6j
-print(3 + 4i) #prints 3+4i
+print(5 + j6)  #ERROR
+print(3 + 4i) #ERROR
 print(4 + j) #ERROR
 print(4 + 1j) #prints 4+1j
 print(4 + 0j) #ERROR
@@ -53,7 +53,7 @@ print(True + False) #prints 1
 print(False + True) #prints 1
 print(False + False) #prints 0
 print(True + True + True) #prints 3
-print(25 + 10.8 + True) #prints 31.8
+print(25 + 10.8 + True) #prints 36.8
 print(True > False)  #prints True
 print(True) #prints True
 print(False) #prints True 
