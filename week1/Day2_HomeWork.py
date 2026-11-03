@@ -9,11 +9,11 @@ print(b) #prints 3239
 c = 3239
 print(c) #prints 3239
 print(id(c)) #prints location same as a
-print(0o9248) #prints 4776
+print(0o9248) #ERROR 9 and 8 is not in octal
 
 # Find  outputs  (Home  work)
 a = 0XA7B9
-print(a) #prints 42973
+print(a) #prints 42937
 print(type(a)) #prints <class 'int'>
 b = 0xBEEF
 print(b) #prints 48,879
