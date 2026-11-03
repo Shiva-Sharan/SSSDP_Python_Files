@@ -96,10 +96,10 @@ print(len(689)) ##ERROR becoz it is an integer
 
 # Find  outputs  (Home  work)
 a = """"Hyd"""
-print(a) #prints Hyd
-print(len(a)) #prints 3
-print(a[0]) #prints H
-print("""Hyd"""") #prints Hyd
+print(a) #prints "Hyd
+print(len(a)) #prints 4
+print(a[0]) #prints "
+print("""Hyd"""") #prints Hyd"
 b = """Hyd""" 
 print(b) #prints Hyd
 print(len(b)) #prints 3
@@ -113,15 +113,15 @@ print(a[ : 6]) # a[0 : 6 : 1]  --->  String  from  indexes  0  to  5  in  steps 
 print(a[ : ])  #  a[0 : 18 : 1]  --->  String  from  indexes  0  to  17  in  steps  of  1  i.e. Sankar Dayal Sarma
 print(a[:  : ])  # a[0 : 18 : 1] ---> String  from  indexes  0  to  17  in  steps  of  1  i.e. Sankar Dayal Sarma
 print(a[1 : 10 : 2]) # ---> String  from  indexes  1  to  9  in  steps  of  2  i.e. akrDylSra
-print(a[0 : : 2]) # a[0 : 18 : 2] ---> String  from  indexes  0  to  17  in  steps  of  1  i.e. Sna aa ama
+print(a[0 : : 2]) # a[0 : 18 : 2] ---> String  from  indexes  0  to  17  in  steps  of  2  i.e. Sna aa ama
 print(a[1 : : 2]) # a[1 : 18 : 2] ---> String  from  indexes  0  to  17  in  steps  of  1  i.e. akeDylSra
 print(a[-5 : -1]) # a[-5 : -1 : 1] ---> String  from  indexes  -5  to  -1  in  steps  of  1  i.e. Sarma
 print(a[::-1]) # a[0 : 18 : -1] ---> String  from  indexes  0  to 19 in  steps  of  -1  i.e. amras layaD raknaS
-print(a[-1:-5:-1]) #  ---> String  from  indexes  -1  to  -6  in  steps  of  1  i.e. amraS
+print(a[-1:-5:-1]) #  ---> String  from  indexes  -1  to  -6  in  steps  of  1  i.e. amra
 print(a[ : : -2]) #  a[-1 : -19 : -2]  --->  String  from  indexes  -1  to   -18  in  steps  of  -2   i.e. arSlyDrka 
 print(a[3 : -3]) # a[3 : -3 : 1] ---> ERROR due to one negative and one positive 
 print(a[2 : -5]) # a[0 : 18 : 1] ---> ERROR due to one negative and one positive
-print(a[-1:-5]) # a[-1 : -5 : 1] ---> String  from  indexes  -1  to  0  in  steps  of  -1  i.e. a
+print(a[-1:-5]) # a[-1 : -5 : 1] ---> String  from  indexes  -1  to -4 in  steps  of  1  i.e. a
 print(a[3 : 3])  # ERROR due to start and end are same 
 
 
@@ -142,12 +142,12 @@ print(int(True))  #  1
 print(int(False)) # 0
 print(int('25')) #25
 print(int('0075')) #75
-print(int(0B11010)) #25
-print(0B11010) #25
+print(int(0B11010)) #26
+print(0B11010) #26
 print(int(0O6247)) # 3239
 print(0O6247) # 3239
-print(int(0XA7B9)) # 42973
-print(0XA7B9) # 42973 
+print(int(0XA7B9)) # 42937
+print(0XA7B9) # 42937
 print(int(3 + 4j)) # ERROR
 print(int('25.4')) #25
 print(int('Ten')) #ERROR string can't convert to integer
@@ -299,7 +299,7 @@ print(a * 2) # ERROR range can't be multiplied
 
 #  Find  outputs  (Home  work)
 a = range(10 , 20) 
-print(*a , sep = ',') #  10 11 12 13 14 15 16 17 18 19
+print(*a , sep = ',') #  10, 11, 12, 13, 14, 15, 16, 17, 18, 19
 b = range(5) 
 print(*b) # 0 1 2 3 4 
 c = range(10 , 1 , -1)
