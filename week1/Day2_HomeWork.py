@@ -1,27 +1,27 @@
 # Find  outputs (Home  work)
 a = 0O6247
-print(a)
-print(type(a))
-print(id(a))  
+print(a) #prints 3239
+print(type(a)) #prints <class 'int'>
+print(id(a))  #prints location of object a 3239
 b = 0o6247
-print(id(b))
-print(b)
+print(id(b)) #prints location of 3239 same as a 
+print(b) #prints 3239
 c = 3239
-print(c)
-print(id(c))
-print(0o9248)
+print(c) #prints 3239
+print(id(c)) #prints location same as a
+print(0o9248) #prints 
 
 # Find  outputs  (Home  work)
 a = 0XA7B9
-print(a) 
-print(type(a))
+print(a) #prints 42973
+print(type(a)) #prints <class 'int'>
 b = 0xBEEF
-print(b) 
-print(A7B9)  
-print('A7B9')
-print(0XBEER)
-print(0XHYD)
-print(0xA7G9B)
+print(b) #prints 48,879
+print(A7B9) #ERROR becoz not assigned any 
+print('A7B9') #prints A7B9
+print(0XBEER) #ERROR due to R is present 
+print(0XHYD) #ERROR due to Y is present
+print(0xA7G9B) #ERROR due to G is present 
 
 # Find outputs (Home  work)
 a = 9248
