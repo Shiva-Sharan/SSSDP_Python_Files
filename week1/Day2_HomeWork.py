@@ -55,7 +55,7 @@ print(a[-4]) #ERROR out of Range
 print(a[0] ==  a[-3]) #returns True 
 a[2] = 'c' #ERROR becoz a string is immutable
 print(25[0]) #returns 25
-print('25'[0]) #ERROR due to integer can't use slice method
+print('25'[0]) # 2
 print(True[1]) #ERROR due to bool can't use slice method
 print('True'[1]) #returns r
 
