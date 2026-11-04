@@ -316,8 +316,8 @@ h = range('A' , 'F') # No strings are allowed
 
 #  Find  outputs  (Home  work)
 r = range(10 ,  17 , 3)
-a , b , c = r  #ERROR
-print(a , b , c) 
+a , b , c = r 
+print(a , b , c) #10 13 16
 r = range(3)   
 x , y = r  #ERROR
 p , q  , r , s = r  #ERROR
