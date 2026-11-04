@@ -54,7 +54,7 @@ print(How  to  print  'H'  of  object  'a') #by using slicing method ex: a[-3]
 print(a[-4]) #ERROR out of Range
 print(a[0] ==  a[-3]) #returns True 
 a[2] = 'c' #ERROR becoz a string is immutable
-print(25[0]) #returns 25
+print(25[0]) #ERROR
 print('25'[0]) # 2
 print(True[1]) #ERROR due to bool can't use slice method
 print('True'[1]) #returns r
@@ -65,8 +65,8 @@ a = 'Hyd'
 print(a * 3) #prints HydHydHyd
 print(a * 2) #prints HydHyd
 print(a * 1) #prints Hyd
-print(a * 0) #prints 0
-print(a * -1) #ERROR due to negative 
+print(a * 0) #prints empty string
+print(a * -1) #prints empty string
 print(25 * 3) #prints 75
 print('25' * 3) #prints 252525
 print('25' * 4.0) #ERROR due to 4.0 is float
@@ -99,7 +99,7 @@ a = """"Hyd"""
 print(a) #prints "Hyd
 print(len(a)) #prints 4
 print(a[0]) #prints "
-print("""Hyd"""") #prints Hyd"
+print("""Hyd"""") #ERROR only first extras are considered
 b = """Hyd""" 
 print(b) #prints Hyd
 print(len(b)) #prints 3
@@ -119,10 +119,10 @@ print(a[-5 : -1]) # a[-5 : -1 : 1] ---> String  from  indexes  -5  to  -1  in  s
 print(a[::-1]) # a[0 : 18 : -1] ---> String  from  indexes  0  to 19 in  steps  of  -1  i.e. amras layaD raknaS
 print(a[-1:-5:-1]) #  ---> String  from  indexes  -1  to  -6  in  steps  of  1  i.e. amra
 print(a[ : : -2]) #  a[-1 : -19 : -2]  --->  String  from  indexes  -1  to   -18  in  steps  of  -2   i.e. arSlyDrka 
-print(a[3 : -3]) # a[3 : -3 : 1] ---> ERROR due to one negative and one positive 
-print(a[2 : -5]) # a[0 : 18 : 1] ---> ERROR due to one negative and one positive
-print(a[-1:-5]) # a[-1 : -5 : 1] ---> String  from  indexes  -1  to -4 in  steps  of  1  i.e. a
-print(a[3 : 3])  # ERROR due to start and end are same 
+print(a[3 : -3]) # a[3 : -3 : 1] ---> String  from  indexes  3  to   -4  in  steps  of  1   i.e. kar Dayal 
+print(a[2 : -5]) # a[0 : 18 : 1] ---> String  from  indexes  2 to   -6  in  steps  of  1   i.e. nkar Dayal
+print(a[-1:-5]) # a[-1 : -5 : 1] ---> String  from  indexes  -1  to -4 in  steps  of  1  i.e. empty
+print(a[3 : 3])  # empty 
 
 
 #   0      1      2      3      4       5       6           7       8       9     10     11     12           13     14       15      16     17
@@ -149,7 +149,7 @@ print(0O6247) # 3239
 print(int(0XA7B9)) # 42937
 print(0XA7B9) # 42937
 print(int(3 + 4j)) # ERROR
-print(int('25.4')) #25
+print(int('25.4')) #ERROR first float conversion then int is possible
 print(int('Ten')) #ERROR string can't convert to integer
 
 
@@ -185,7 +185,7 @@ float()   function
 
 # complex()  function  demo  program
 print(complex(3 , 4)) # 3+4j
-print(complex(0 , 4)) #0+4j
+print(complex(0 , 4)) #4j
 print(complex(3)) # 3+0j
 print(complex(3.8 , 4.6)) # 3.8+4.6j
 print(complex(3.8)) # 3.8+0j
@@ -198,7 +198,7 @@ print(complex('3')) # 3+0j
 print(complex('3.8')) # 3.8+0j
 print(complex(3 , '4'))  # ERROR becoz imag could not be in quotes
 print(complex('3' , 4))  #ERROR due to 2nd argument is string 
-print(complex('3' , '4')) # 3+4j
+print(complex('3' , '4')) # ERROR
 print(complex('Ten')) #ERROR due to sring Ten
 
 
@@ -241,7 +241,7 @@ print(str(10.8)) # '10.8'
 print(str(3 + 4j)) # ERROR complex can't convert to string 
 print(str(True)) # 'True'
 print(str(False)) # 'False'
-print(str(None)) # ''
+print(str(None)) # 'None'
 
 
 '''
@@ -294,7 +294,7 @@ print(len(a)) # 8
 print(*a[2 : 7] , sep = ' , ') # 20, 25, 30, 35, 40
 print(*a[ : : -1]) # 45 40 35 30 25 20 15 10
 a[4] = 32 # ERROR becoz it is immutable
-print(a * 2) # ERROR range can't be multiplied 
+print(a * 2) # ERROR range can't be repeated
 
 
 #  Find  outputs  (Home  work)
@@ -309,19 +309,19 @@ print(*d) # -10 -9 -8 -7 -6 -5 -4 -3 -2 -1
 e = range(-10)
 print(*e) # 0 -1 -2 -3 -4 -5 -6 -7 -8 -9
 f = range(2 , 2)
-print(*f) #ERROR same begin and end
+print(*f) #empty
 g = range(10 , 11 , 0.1) # No Float allowed in range class
 h = range('A' , 'F') # No strings are allowed
 
 
 #  Find  outputs  (Home  work)
 r = range(10 ,  17 , 3)
-a , b , c = r  
-print(a , b , c) # r r r
+a , b , c = r  #ERROR
+print(a , b , c) 
 r = range(3)   
-x , y = r   
-p , q  , r , s = r 
-a , b , c = *r  
+x , y = r  #ERROR
+p , q  , r , s = r  #ERROR
+a , b , c = *r  #ERROR
 m = r  
 print(id(r)) # location of r 
 print(id(m)) # same location of r 
