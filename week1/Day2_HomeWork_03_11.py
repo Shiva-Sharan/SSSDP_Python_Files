@@ -99,7 +99,7 @@ a = """"Hyd"""
 print(a) #prints "Hyd
 print(len(a)) #prints 4
 print(a[0]) #prints "
-print("""Hyd"""") #ERROR only first extras are considered
+print("""Hyd"""")   #ERROR only first extras are considered
 b = """Hyd""" 
 print(b) #prints Hyd
 print(len(b)) #prints 3
