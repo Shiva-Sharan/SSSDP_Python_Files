@@ -1,4 +1,4 @@
-#  Find  outputs  (Home  Work)
+#  Find  outputs  (Home  Work).
 a = [25 , 10.8 , 'Hyd' , True , 3 + 4j , None , 'Hyd' , 25]
 print(a) # [25 , 10.8 , 'Hyd' , True , 3 + 4j , None , 'Hyd' , 25]
 print(*a) # 25 10.8 Hyd True 3+4j None Hyd 25
