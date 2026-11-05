@@ -12,16 +12,16 @@ print(a[2 : 5]) # ['Sec' , True , 3 + 4j]
 
 # append()  and  remove()  methods  (Home  work)
 a = [ ]
-print(a) []
+print(a) # []
 a . append(25)
 a . append(10.8)
 a . append('Hyd')
 a . append(True)
-print(a) [25, 10.8, 'Hyd', True]
+print(a) # [25, 10.8, 'Hyd', True]
 a . remove('Hyd')
-print(a) [25, 10.8, True]
-a . remove('25')
-print(a) # ERROR there is string '25' element in list a 
+print(a) # [25, 10.8, True]
+a . remove('25') # ERROR there is no string '25' element
+print(a) # [25, 10.8, True]
 
 
 #  Find  outputs  (Home  work)
@@ -44,13 +44,13 @@ print(a * a) # ERROR due to list can't be multiplied by list object if a * *a is
 
 # list()  function  demo  program
 a = list('Hyd')
-print(a) # ['Hyd']
-print(type(a)) # <class 'lst'>
-print(len(a)) # 1
+print(a) # ['Hyd'] <--------
+print(type(a)) # <class 'list'>
+print(len(a)) # 1 <------
 b = (10 , 20 , 15 , 18)
 print(list(b)) # [10, 20, 15, 18]
 print(list(range(5))) # [0, 1, 2, 3, 4]
-print(list(25)) #[25]
+print(list(25)) #[25] <----------
 
 
 '''
@@ -68,7 +68,7 @@ list()  function
 
 # Find  outputs
 a = [ ]
-print(type(a)) # <class 'lst'>
+print(type(a)) # <class 'list'>
 print(a) # []
 print(len(a)) # 0
 b = list() 
@@ -106,9 +106,9 @@ print(a[1:]) # []
 a = [10 , 20 , 30 , 40 , 50]
 print(a , id(a)) # [10 , 20 , 30 , 40 , 50]  id of a 
 a[1 : 4] = [60 , 70] 
-print(a , id(a)) # ERROR due to needed 3 values but got 2 only 
+print(a , id(a)) # ERROR due to needed 3 values but got 2 only <----
 a[2: 4] = [100 , 200 ,  300]
-print(a , id(a)) # ERROR due need 2 only but got 3
+print(a , id(a)) # ERROR due need 2 only but got 3 <--------
 
 
 # List  packing
@@ -118,7 +118,7 @@ c = 'Hyd'
 d = True
 e = [a , b , c , d] 
 print(e) # [25, 10.8, 'Hyd', True]
-print(type(e)) # <class 'lst'>
+print(type(e)) # <class 'list'>
 
 
 # List  unpacking
@@ -126,7 +126,7 @@ list = [25 , 10.8 , 'Hyd' , True]
 a , b , c , d = list 
 print('a : ' , a)  # a : 25
 print('b : ' , b) # b : 10.8
-print('c : ' , c) # c : 'Hyd'
+print('c : ' , c) # c : Hyd
 print('d : ' , d) # d : True
 x , y , z = *list  # ERROR due got 3 reference but need 4 and no need of arsterisk
 x , y , z = list  
@@ -149,8 +149,8 @@ print(a) # (25 , 10.8 , 'Hyd' , True , 3+4j , None , 'Hyd' , 25)
 print(*a) # 25  10.8  Hyd  True  3+4j  None  Hyd  25
 print(type(a)) # <class 'tuple'>
 print(len(a)) # 8
-print(a[2 : 5]) # ('Hyd', True, 3+4j, None)
-print(*a[2 : 5]) # Hyd True 3+4j None
+print(a[2 : 5]) # ('Hyd', True, 3+4j)
+print(*a[2 : 5]) # Hyd True 3+4j 
 a[2] = 'Sec' # Tuple cannot be modified 
 a . append('Sec') # ERROR tuple cannot be modified
 a . remove('Hyd') # ERROR tuple doesn'y have remove function
@@ -172,20 +172,20 @@ print(type(b)) # <class 'tuple'>
 print(type(c)) # <class 'int'>
 print(type(d)) # <class 'tuple'>
 print(a * 4) # 100
-print(b * 4) # (25, 25)
+print(b * 4) # (25, 25, 25, 25)
 print(c * 4) # 100
-print(d * 4) # (25, 25)
+print(d * 4) # (25, 25, 25, 25)
 
 
 # tuple()  function  demo  program  (Home  work)
 a = tuple('Hyd')
-print(a) # ('Hyd')
+print(a) # ('Hyd') <-----
 print(type(a)) # <class 'tuple'>
-print(len(a)) # 1
+print(len(a)) # 1 <-------
 b = [10 , 20 , 15 , 18]
 print(tuple(b)) # (10 , 20 , 15 , 18)
 print(tuple(range(5))) # (0, 1, 2, 3, 4)
-print(tuple(25)) # (25,)
+print(tuple(25)) # (25,) <---------
 
 
 '''
@@ -245,8 +245,8 @@ m , n , o , p , r = tpl # ERROR needed 5 but got 4
 a = {25 , 10.8 , 'Hyd' , True , 3+4j , None , 25 , 'Hyd'}
 print(a) # a maybe printed unordered 
 print(type(a)) # <class 'set'>
-print(len(a)) # 8
-print(a[2]) # ERROR due to no indexing in set
+print(len(a)) # 6
+print(a[2]) # ERROR due to no indexing in set 
 print(a[1 : 4]) # ERROR due to no indexing in set
 a[2] = 'Sec' # ERROR due to no indexing in 
 print(a * 2) # ERROR due to set cannot have duplicate values 
@@ -257,18 +257,18 @@ print(a * a) # ERROR due to set cannot have duplicate values and can't have a ob
 # Find  outputs (Home  work)
 a = {1 , 'Hyd' , False , True , 0.0 , '' , 1.0 ,  0}
 print(a) # a maybe printed unorderd
-print(len(a)) # 6
+print(len(a)) # 6 <--------
 print(type(a)) # <class 'set'>
 
 
 #  set()  function demo  program
 a = set('Rama rAo')
-print(a) # {'Rama rAo'}
-print(len(a)) # 1
-print(set([10 , 20 , 15 , 20])) # {10 , 20 , 15 , 20}
-print(set((25 , 10.8 , 'Hyd' , 10.8))) # {25 , 10.8 , 'Hyd' , 10.8}
+print(a) # {'Rama rAo'} <----------
+print(len(a)) # 1 <-------
+print(set([10 , 20 , 15 , 20])) # {10 , 20 , 15 }
+print(set((25 , 10.8 , 'Hyd' , 10.8))) # {25 , 10.8 , 'Hyd' }
 print(set(range(10 , 20 , 3))) # {10, 13, 16, 19}
-print(set(25)) # {25}
+print(set(25)) # {25} <-------
 print(set([25 , 10.8 , [] , 'Hyd'])) # ERROR due to set cannot contain mutable elements
 
 
@@ -288,9 +288,9 @@ a =   [ ]
 b =   ( )
 c =   {}
 d =   set()
-print(type(a)) # <class 'lst'>
+print(type(a)) # <class 'list'>
 print(type(b)) # <class 'tuple'>
-print(type(c)) # <class 'set'>
+print(type(c)) # <class 'set'> <----------
 print(type(d)) # <class 'set'>
 print(a) # []
 print(b) # ()
@@ -312,11 +312,11 @@ print(a) # randomly generated like {25, 10.8, 'Hyd', True, None}
 print(len(a)) # 5 
 a . remove(25)
 print(a)  # {10.8, 'Hyd', True, None}
-a . append(100)
+a . append(100) <---------
 a . add(set()) # ERROR due to set cannot contain mutable elements
 a . add(())
 a . add([]) # ERROR due to set cannot contain mutable elements
-print(a) # {25, 10.8, 'Hyd', True, None, 100, ()}
+print(a) # {25, 10.8, 'Hyd', True, None, 100, ()} <-------
 a . add({}) # ERROR due to set cannot contain mutable elements
 
 
@@ -371,8 +371,8 @@ print(a['Amar']) # ERROR only keys are accepted
 """How  to  moify  value  of   key  15  to  'Krishna' 
 How  to  remove  20 :  'Kiran'  from  dict  'a' 
 How  to  append  25 : 'Vamsi'  to  dict  'a' # """ 
-a[15] = 'Krishna
-del a[20] = 'Kiram
+a[15] = 'Krishna'
+del a[20] = 'Kiram' <---------
 a[25] = 'Vamsi' 
 print(a) # {10 : 'Ramesh' , 15 : 'Krishna' , 18 : 'Sita', 25 : 'Vamsi'}
 print(len(a)) # 4
@@ -391,7 +391,7 @@ print(len(b)) # 4
 #  Tricky  program
 # Find output  (Home  work)
 a = {True : 'Yes' , 1 : 'No' , 1.0 : 'May  be'}
-print(a) # {1 : 'No' , 1.0 : 'May  be'}
+print(a) # {True : 'Yes' , 1 : 'May  be'} <----------
 print(len(a)) # 2
 
 
@@ -408,13 +408,13 @@ e = {set() : 10.8} # ERROR Keys cannot be mutable elements
 
 # Find  outputs
 a = {}
-print(type(a)) # <class 'set'>
+print(type(a)) # <class 'set'>  <----------
 print(len(a)) # 0
 print(a) # {}
 b = dict() 
 print(type(b)) # <class 'dict'>
 print(len(b)) # 0
-print(b) # {:}
+print(b) # {:} <---------
 
 
 # How  to  print  dictionary  in  different  ways
@@ -436,7 +436,8 @@ for i in a.items():
 	print(i)
 print('Elements  of  each   tuple')
 # How  to  print  elements  of  each  tuple  in  the  list  of  dict_items  object
-print(a.items())
+for i in a.items():
+	print(i[0], i[1])
 print('Keys  and  values  of  dictionary')
 # How  to  print  each  key  and  corresponding  value  in  dict  'a'
 for i, j in a.items():
