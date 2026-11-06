@@ -90,7 +90,7 @@ print(list[-2 : : -2]) #  list[-2 : -9 : -2]  --->  List  from  indexes  -2   to
 print(list[1 : 4]) #  list[1 : 4 : 1]  --->  List  from  indexes  1   to  3   in  steps  of  1  i.e. [10.8, 3+4j, 'Hyd']
 print(list[-4 : -1]) #  list[-4 : -1 : 1]  --->  List  from  indexes  -4   to  -2   in  steps  of  1  i.e. [True, None, 10.8]
 print(list[3 : -3]) #  list[3 : -3 : 1]  --->  List  from  indexes  3   to  -4   in  steps  of  1  i.e. [ 'Hyd' , True]
-print(list[2 : -5]) #  list[2 : -5 : 1]  --->  List  from  indexes  2   to  -6   in  steps  of  1  i.e. []
+print(list[2 : -5]) #  list[2 : -5 : 1]  --->  List  from  indexes  2   to  -6   in  steps  of  1  i.e. [3+4j]
 print(list[-1:-5]) #  list[-1 : -5 : 1]  --->  List  from  indexes  -1   to  -6   in  steps  of  1  i.e. []
 
 
