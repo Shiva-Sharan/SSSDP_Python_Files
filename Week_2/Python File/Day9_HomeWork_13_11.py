@@ -184,8 +184,8 @@ What  are  'x'  and  'y'  after  swap ?  --->  Hyd  and  25
 
 Hint:  Swap  references  but  not  objects
 '''
-x = int(input('Enter 1st input : '))
-y = int(input('Enter 2nd input : '))
+x = input('Enter 1st input : ')
+y = input('Enter 2nd input : ')
 print(f'Before swap : {x=}  {y=}')
 x, y = y, x
 print(f'After swap : {x=}  {y=}')
