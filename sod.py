@@ -1,15 +1,9 @@
-def sod(number):
-    string = str(number)
-    sum = 0
-    while len(string) > 1:
-        for i in string:
-            sum += int(i)
-        
-        string = str(sum)
-        if sum > 9:
-            sum = 0
-    return sum
+from functions import table
 
-if __name__ == '__main__':
-    number = int(input('Enter any number : '))
-    sod(number)
+import os
+n = int(input('Enter the number of you want : ')) # How  to  read  value  of  'n'
+# How  to  print  tables  1  to  'n'   one  at  a  time  but  not  all  simitaneously
+for i in range(1, n+1):
+    table(i)
+    os.system('pause')
+    os.system('cls')
