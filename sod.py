@@ -1,9 +1,15 @@
-from functions import table
-
-import os
-n = int(input('Enter the number of you want : ')) # How  to  read  value  of  'n'
-# How  to  print  tables  1  to  'n'   one  at  a  time  but  not  all  simitaneously
-for i in range(1, n+1):
-    table(i)
-    os.system('pause')
-    os.system('cls')
+n = input('Enter any one character : ')
+if n.isalnum():
+    print('Alpha numeric character')
+    if n.isalpha():
+        print('Alphabet Character')
+        if n.isupper():
+            print('Upper case alphabet')
+        else:
+            print('Lower case alphabet')
+    else :
+        print('Digit character')
+elif n.isspace() or n == '':
+    print('White Space')
+else:
+    print('Special Character')
