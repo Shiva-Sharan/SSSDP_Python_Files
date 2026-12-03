@@ -7,6 +7,7 @@ n = int(input('Enter the number of you want : ')) # How  to  read  value  of  'n
 # How  to  print  tables  1  to  'n'   one  at  a  time  but  not  all  simitaneously
 for i in range(1, n+1):
     table(i)
+    print('Wait for 5 sec for next table')
     time.sleep(5)
     os.system('cls')
 
@@ -16,10 +17,9 @@ Modify  following  program  with  walrus  operator
 Hint:  Combine  lines  7 , 8  and  10  to  a  single  line  with  walrus  operator
 '''
 a = 'Hyd is green city. Hyd is hitec city. Hyd is his cityi'
-index = a . find('is')
-while  index != -1:
+index = -1
+while  (index := a .find('is', index + 1)) != -1:
 	print(index)
-	index = a . find('is' , index + 1)
 print('End')
 
 # Modify  the  following  program  with  index()  method
