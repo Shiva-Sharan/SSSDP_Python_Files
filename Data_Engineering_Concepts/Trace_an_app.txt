@@ -1,0 +1,44 @@
+Trace an App You use Everyday
+The action I choose: UPI Payment App
+App name: PhonePe
+
+PART 1:
+
+Step 1 (Screen)
+First, user go through the mobile payment option then finds the sender's details and clicks. He enters the amount in checkbox then clicks on pay button and then enters his UPI pin. The screen send request.
+↓
+
+Step 2 (Server)
+The server checks if the bank server is available or not. Then server checks whether user has sufficient balance or not. If he has sufficient amount then makes a connection between user bank & receiver bank. Then the transaction begins.
+↓
+
+Step 3 (Database - Write)
+The database begins transaction and then updates the deducted amount in user & credited in receivers and saves the details.
+↓
+
+Step 4 (Screen Response)
+The screen displays payment successful with UTR no, Bank no, payment receipt and some other options like share are shown.
+
+
+PART - 2
+
+The Rule: The user's bank account balance must be greater than or equal to the transaction amount being sent
+
+Why the server must check it: The app doesn't hold live balance data. The server should query the bank directly to verify balance by making connection to bank.
+
+PART - 3
+
+Failure message: "Payment failed, Insufficient account balance in your account."
+Is anything saved in the database when this happens (Yes/No): NO
+
+Stretch: What does database save?
+
+Details Saved                    Example
+1) Amount Sent                   ₹1000
+2) Transaction ID                T120567
+3) UTR                           35678910
+4) Time and date                 06/11/2026, 16:03 PM
+5) Sender bank account           5678910
+   save receiver bank account
+6) Receiver side saves           125671011
+   user's bank account

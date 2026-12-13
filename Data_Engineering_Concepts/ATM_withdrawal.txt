@@ -1,0 +1,46 @@
+Assignment 1: ATM withdrawal using a debit card
+The big problem: A customer wants to withdraw ₹3,000 from an ATM.
+
+Part 1: Decompose
+#   Small job                   Who does it
+1   Insert debit card           Customer
+2   Read card information       ATM
+3   Enter PIN                   Customer
+4   Verify account details      Bank
+5   Select withdrawal amount    Customer
+6   Check balance               Bank
+7   Dispense cash               ATM
+8   Collect cash and card       Customer
+
+
+Part 2: Spot patterns
+- Every transaction has an account number, ATM ID and amount.
+- Every withdrawal requires PIN verification.
+- Every transaction has a success or failure status.
+
+Withdrawals table:
+transaction_id  account_number  amount  status
+T101            12345           3000    Success
+T102            67890           2000    Failed
+
+
+Part 3: Abstract
+ATM needs to know       ATM does not need to know
+Card number             Customer's hobbies
+PIN                     Customer's education
+Account balance         Favourite colour
+Withdrawal amount       Family details
+
+
+Part 4: Algorithm
+1. Insert the debit card.
+2. Enter the PIN.
+   - IF the PIN is incorrect, THEN display an error message.
+3. Select cash withdrawal.
+4. Enter ₹3,000.
+   - IF the balance is insufficient, THEN cancel the transaction.
+5. Check ATM cash availability.
+   - IF cash is unavailable, THEN display an error.
+6. Verify and process the transaction.
+7. Dispense cash.
+8. Collect the cash and card.

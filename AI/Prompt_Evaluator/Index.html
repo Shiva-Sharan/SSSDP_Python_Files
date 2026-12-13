@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 750px; margin: 40px auto; padding: 20px; background: #f8f9fa; color: #202124; }
+    .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input, textarea { width: 100%; padding: 12px; margin: 8px 0 18px; border: 1px solid #dadce0; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+    button { background: #1a73e8; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; }
+    button:disabled { background: #9aa0a6; }
+    .result-box { display: none; margin-top: 25px; padding-top: 20px; border-top: 2px solid #e8eaed; }
+    .score-badge { font-size: 32px; font-weight: bold; color: #1a73e8; }
+    pre { background: #f1f3f4; padding: 15px; border-radius: 6px; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>AI Prompt Rater & Optimizer</h2>
+    <label><strong>Your Name</strong></label>
+    <input type="text" id="userName" placeholder="Enter your name" required>
+    
+    <label><strong>Your Prompt</strong></label>
+    <textarea id="userPrompt" rows="6" placeholder="Paste your prompt here..."></textarea>
+    
+    <button id="submitBtn" onclick="submitPrompt()">Rate My Prompt</button>
+
+    <div id="results" class="result-box">
+      <div>Score: <span id="score" class="score-badge"></span> / 10 (<span id="complexity"></span> Complexity)</div>
+      <h3>Feedback & Component Breakdown</h3>
+      <pre id="feedback"></pre>
+      <h3>Rewritten 10/10 Prompt</h3>
+      <pre id="improved"></pre>
+    </div>
+  </div>
+
+  <script>
+    function submitPrompt() {
+      const name = document.getElementById('userName').value.trim();
+      const prompt = document.getElementById('userPrompt').value.trim();
+      if (!name || !prompt) return alert('Please enter both your name and a prompt.');
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerText = 'Evaluating...';
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          document.getElementById('score').innerText = res.score;
+          document.getElementById('complexity').innerText = res.complexity_level;
+          document.getElementById('feedback').innerText = res.feedback;
+          document.getElementById('improved').innerText = res.improved_prompt;
+          document.getElementById('results').style.display = 'block';
+          btn.disabled = false;
+          btn.innerText = 'Rate My Prompt';
+        })
+        .withFailureHandler(function(err) {
+          alert('Error: ' + err.message);
+          btn.disabled = false;
+          btn.innerText = 'Rate My Prompt';
+        })
+        .evaluateAndSavePrompt(name, prompt);
+    }
+  </script>
+</body>
+</html>
