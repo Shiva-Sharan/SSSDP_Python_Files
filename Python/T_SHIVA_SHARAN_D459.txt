@@ -1,0 +1,81 @@
+# 1)
+
+def issublst1(a, b):
+    index = -1
+    try:
+        for x in a:
+            index = b.index(x, index+1)
+        return True
+    except (ValueError, TypeError):
+        return False
+
+if __name__ == '__main__':
+    try:
+        lst1 = eval(input('Enter subset list : '))
+        lst2 = eval(input('Enter original list : '))
+        b = issublst1(lst1,lst2)
+        print(b)
+    except (ValueError, TypeError):
+        print('Elements must be in a list')
+
+# 2)
+
+def shift(x, y):
+    if y >= 0:
+        return x[y:] + x[:y]
+    return 'The shift number should be greater than or equal to 0'
+
+if __name__ == '__main__':
+    try:
+        lst1 = eval(input('Enter the 1st List : '))
+        n = int(input('Enter number to shift : '))
+        a = shift(lst1, n)
+        print(a)
+    except ValueError:
+        print('Elements must be in a list')
+    except NameError:
+        print('Input cannot be a string')
+
+# 3)
+
+def sumele(a, b):
+    c = []
+    for i in range(len(a)):
+        for j in range(len(a)):
+            if i == j:
+                continue
+            elif a[i] + a[j] == b and (a[i], a[j]) not in c and (a[j], a[i]) not in c:
+                c.append((a[i], a[j]))
+    return c
+
+
+if __name__ == '__main__':
+    try:
+        lst1 = eval(input('Enter List : '))
+        n = int(input('Enter sum : '))
+        a = sumele(lst1, n)
+        print(a)
+    except (ValueError, TypeError):
+        print('Elements must be in a list')
+    except NameError:
+        print('Input cannot be a string')
+
+# 4)
+
+def mov_zero(a):
+    ctr = 0
+    while 0 in a:
+        a.remove(0) 
+        ctr += 1
+    a.extend([0]*ctr)
+    return a
+
+if __name__ == '__main__':
+    try:
+        lst = eval(input('Enter List : '))
+        a = mov_zero(lst)
+        print(a)
+    except ValueError:
+        print('Elements must be in a list')
+    except NameError:
+        print('Input cannot be a string')
