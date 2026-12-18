@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 
 *.csv
+Data_Engineer/Datasets/results.csv
 # C extensions
 *.so
 
