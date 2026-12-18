@@ -290,3 +290,153 @@ df.loc\[filt1, 'LanguageWorkedWith']`
 
 \-- The above is like 'like' operator in sql and 'na' is used to handle the null values (null in sql and NaN in python)
 
+
+## 6. Updating Rows and columns
+
+-- If we want to change the names of columns then we have to use 
+
+`
+df.rename(columns={oldcol : newcol, oldcol1 : newcol1})
+`
+
+-- Use inplace for permanent changes
+
+-- If we want to change the row, we can do like this 
+
+`
+df.loc[index] = ['new_record_col_1', 'new_record_col_2', 'new_record_col_3']
+`
+
+-- For changing row at particular we can do like 
+
+`
+df.loc[index_name_of_row, name_of_col] = ['new_record_col_1']
+`
+
+-- For certain col's then we can do like 
+
+`
+df.loc[index_name_of_row, [name_of_col, name_of_col2]] = ['new_record_col_1', 'new_record_col_2']
+`
+
+-- Alternative for the single value change 
+
+`
+df.at[row_name, col_name] = value
+`
+
+-- There are methods we can use on the series(it means a single column)
+like .str.replace(old, new), and all string methods we can use by this 
+
+
+Different methods to Modify data in pandas
+
+- .apply()
+
+-- The apply method works on the series of data and it is used to replace the older value to newer value ex:-
+
+`
+df['email'].apply(len)
+`
+
+-- This calculates the len of each record in the row 
+
+-- In apply method we can also use the functions same as len function
+
+-- Even the lambda functions we can use with apply func
+
+-- This method has 'axis=' arg which makes decision to apply that function on rows or columns 
+
+-- In pandas.series we have many methods that works on apply method ex:-
+
+`
+df.apply(pd.Series.min)
+`
+
+-- This returns the min values of the DataFrame from each column
+
+- .applymap()
+
+-- .applymap() method is used on the DataFrame(it means combination of series) ex:-
+
+`
+df.applymap(len)
+`
+
+-- This give result of len of each record in DataFrame
+
+- .replace()
+
+-- This methods works on the series of data and it is same as apply method but for not specified values it returns same but in apply method it returns NaN values 
+
+## 7. Adding Rows/Columns to DataFrame
+
+## Adding and dropping columns 
+
+-- To add columns first we need a series of column, ex:-
+
+`
+df['fullname'] = df['firstname'] + ' ' + df['lastname'] 
+`
+
+-- If we want drop any columns the we can try like
+
+`
+df.drop(columns=[col1, col2],inplace=True)
+`
+
+-- If we want to split columns of anything we can perform operation just like on strings, ex:-
+
+`
+df[['firstname', 'lastname']]  = df['fullname'].str.split(' ', expand = True)
+`
+
+-- The above code makes the columns should split like two cols 
+
+### Row level adding and dropping or changing the existing data
+
+-- To append a new row into the data, then we pass on a dictionary to the ._append or .concat method. ex:-
+
+`
+df._append(
+{
+'first':'shiva',
+'last' : 'sharan'
+}
+)
+`
+
+-- The above is for all columns data. For suppose if we want to append one column to the data then we can use ignore_index = True that inserts only at that row. This makes other values as NaN
+
+`
+df.append({'first':'shiva', 'last' : 'sharan'}, ignore_case = True)
+`
+
+### Removing rows 
+
+`df.drop(index = index_value)
+`
+
+-- We can drop rows on the conditions also.
+
+## Sorting the data
+
+-- .sort_values(by = colname, ascending = True) is syntax for sorting values.
+
+-- If we want to  sort by index then we can use .sort_index()
+
+-- This methods also have the inplace args
+
+## Aggregations 
+
+-- If you want to find the top people in a column we can do it like
+
+`
+df.nlargest(top value, colname)
+`
+
+-- Another one is 
+
+`
+df.nsmallest(top value, colname)
+`
