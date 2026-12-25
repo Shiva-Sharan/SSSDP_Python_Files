@@ -58,8 +58,9 @@ class   Student:
 	def   __str__(self):
 		return 	F'{self.roll}\t{self.name}\t{self.gender}\t{self.total}\t{self.avg}\t{self.grade}' # All  the   values  of  object  in  the  form  of  string
 #End  of  the  class
-a = Student() # How  to  create  Student  class  object
-a.get() # How  to  read  inputs  into  object
-a.compute() # How  to  store  results  in  object
-a.disp() # How  to  print  object  with  disp()  method
-print(a.__str__()) # How  to  print  object  with  __str__()  method
+if __name__ == '__main__':
+	a = Student() # How  to  create  Student  class  object
+	a.get() # How  to  read  inputs  into  object
+	a.compute() # How  to  store  results  in  object
+	a.disp() # How  to  print  object  with  disp()  method
+	print(a.__str__()) # How  to  print  object  with  __str__()  method
